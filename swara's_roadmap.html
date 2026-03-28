@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swara's Math Action Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3ED;
+    --warm-white: #FDFAF6;
+    --ink: #1A1510;
+    --ink-light: #4A3F33;
+    --ink-faint: #8A7A6A;
+    --amber: #C8891A;
+    --amber-light: #F0C060;
+    --amber-pale: #FDF3D8;
+    --teal: #2A7A6A;
+    --teal-light: #4FA89A;
+    --teal-pale: #E0F2EE;
+    --rose: #C05040;
+    --rose-pale: #FBE8E5;
+    --border: rgba(26,21,16,0.1);
+    --border-strong: rgba(26,21,16,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,137,26,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -100px; left: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(42,122,106,0.07) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 88px 0 64px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--amber);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.2s;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--ink-faint);
+    font-weight: 300;
+    margin-top: 18px;
+    line-height: 1.7;
+    max-width: 580px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.35s;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.45s;
+  }
+  .tag {
+    font-size: 13px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-light);
+    background: var(--warm-white);
+  }
+  .tag.highlight {
+    background: var(--amber-pale);
+    border-color: rgba(200,137,26,0.3);
+    color: var(--amber);
+    font-weight: 500;
+  }
+
+  /* ── NOTICE BAR ── */
+  .notice {
+    background: var(--amber-pale);
+    border: 1px solid rgba(200,137,26,0.25);
+    border-radius: 10px;
+    padding: 18px 22px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 48px;
+    font-size: 15px;
+    color: var(--ink-light);
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.5s;
+  }
+  .notice-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .notice strong { color: var(--amber); font-weight: 500; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── UNIT CARDS ── */
+  .units { display: flex; flex-direction: column; gap: 12px; margin-bottom: 48px; }
+
+  .unit {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    opacity: 0;
+  }
+  .unit.visible { animation: fadeUp 0.5s ease forwards; }
+  .unit:hover { box-shadow: 0 4px 24px rgba(26,21,16,0.07); }
+
+  .unit.priority { border-color: rgba(200,137,26,0.35); }
+  .unit.priority:hover { border-color: rgba(200,137,26,0.5); }
+
+  .unit-head {
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .unit-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-style: italic;
+    color: var(--ink-faint);
+    width: 32px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .unit.priority .unit-num { color: var(--amber); }
+
+  .unit-info { flex: 1; }
+  .unit-name {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .unit-desc {
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-top: 2px;
+    font-weight: 300;
+  }
+
+  .unit-badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-focus { background: var(--amber-pale); color: var(--amber); border: 1px solid rgba(200,137,26,0.3); }
+  .badge-ok { background: var(--teal-pale); color: var(--teal); border: 1px solid rgba(42,122,106,0.25); }
+
+  .unit-toggle {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.25s;
+    color: var(--ink-faint);
+    font-size: 12px;
+  }
+  .unit-toggle.open {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+    transform: rotate(45deg);
+  }
+
+  .unit-body {
+    display: none;
+    padding: 0 26px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .unit-body.open { display: block; }
+
+  .body-section { margin-top: 20px; }
+
+  .body-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+  }
+
+  .goal-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .goal-list li {
+    font-size: 15px;
+    color: var(--ink-light);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .goal-list li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--ink-faint);
+  }
+  .goal-list li.star::before {
+    content: '★';
+    color: var(--amber);
+    font-size: 10px;
+    top: 3px;
+  }
+
+  .tip {
+    margin-top: 20px;
+    background: linear-gradient(135deg, var(--amber-pale), #FFF8E8);
+    border-radius: 10px;
+    padding: 16px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tip::before {
+    content: '"';
+    position: absolute;
+    top: -8px; right: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: rgba(200,137,26,0.12);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .tip-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 7px;
+  }
+  .tip p {
+    font-size: 14.5px;
+    color: var(--ink-light);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .tip strong { font-weight: 500; color: var(--amber); }
+
+  /* ── IB SECTION ── */
+  .ib-section {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 48px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+  .ib-section::before {
+    content: 'IB';
+    position: absolute;
+    top: -20px; right: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 700;
+    color: rgba(247,243,237,0.04);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .ib-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 6px;
+    color: var(--cream);
+  }
+  .ib-section .ib-sub {
+    font-size: 14px;
+    color: rgba(247,243,237,0.5);
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .ib-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 560px) { .ib-grid { grid-template-columns: 1fr; } }
+
+  .ib-card {
+    background: rgba(247,243,237,0.06);
+    border: 1px solid rgba(247,243,237,0.1);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .ib-card .ic-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    margin-bottom: 8px;
+  }
+  .ib-card p {
+    font-size: 14px;
+    color: rgba(247,243,237,0.7);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-faint);
+    font-weight: 300;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .footer span { color: var(--amber); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Stagger units */
+  .unit:nth-child(1) { animation-delay: 0.05s; }
+  .unit:nth-child(2) { animation-delay: 0.12s; }
+  .unit:nth-child(3) { animation-delay: 0.19s; }
+  .unit:nth-child(4) { animation-delay: 0.26s; }
+  .unit:nth-child(5) { animation-delay: 0.33s; }
+  .unit:nth-child(6) { animation-delay: 0.40s; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="hero-eyebrow">Grade 11 IB Math</p>
+    <h1>Swara's<br><em>Action Plan</em></h1>
+    <p class="hero-sub">A unit-by-unit study guide tailored to your course — with extra focus on the areas that need the most love.</p>
+    <div class="hero-tags">
+      <span class="tag highlight">⚡ Trig — priority</span>
+      <span class="tag highlight">⚡ Transformations — priority</span>
+      <span class="tag">4 content units</span>
+      <span class="tag">IB exam format</span>
+      <span class="tag">TI-Nspire</span>
+    </div>
+  </header>
+
+  <!-- NOTICE -->
+  <div class="notice">
+    <span class="notice-icon">✦</span>
+    <div>
+      <strong>Where to focus most:</strong> Transformations and trigonometry are flagged as your areas to strengthen. Transformations in Unit 1 are the foundation for trig functions in Unit 4 — so mastering them early pays off twice.
+    </div>
+  </div>
+
+  <!-- UNITS -->
+  <h2 class="section-header">Units</h2>
+  <div class="units">
+
+    <!-- Unit 1 -->
+    <div class="unit priority visible" id="u1">
+      <div class="unit-head" onclick="toggleUnit('u1')">
+        <div class="unit-num">1</div>
+        <div class="unit-info">
+          <div class="unit-name">Functions</div>
+          <div class="unit-desc">Notation, inverses, domain & range, transformations</div>
+        </div>
+        <span class="unit-badge badge-focus">⚡ needs attention</span>
+        <button class="unit-toggle" id="u1-btn">+</button>
+      </div>
+      <div class="unit-body" id="u1-body">
+        <div class="body-section">
+          <div class="body-label">Core goals</div>
+          <ul class="goal-list">
+            <li>Distinguish functions from relations using graphs, tables, and ordered pairs</li>
+            <li>Use function notation — substitute, evaluate, compose</li>
+            <li>Find inverses of linear, radical, reciprocal, and quadratic functions</li>
+            <li>Explain domain and range; place restrictions to create valid functions</li>
+            <li>Simplify rational expressions with multiplication/division and state restrictions</li>
+          </ul>
+        </div>
+        <div class="body-section">
+          <div class="body-label">Transformations — priority focus ⚡</div>
+          <ul class="goal-list">
+            <li class="star">Know all transformation types cold: reflections, stretches, compressions, translations</li>
+            <li class="star">Given f(x), describe what af(b(x−h))+k does to the parent function step by step</li>
+            <li class="star">Find the equation of a transformed function from its graph or written description</li>
+            <li class="star">Memorise the 4 parent shapes: linear, quadratic, radical, reciprocal</li>
+            <li>Apply transformations using function notation; describe them from notation</li>
+          </ul>
+        </div>
+        <div class="tip">
+          <div class="tip-label">Study tip</div>
+          <p>Make a single reference card with all 4 parent function shapes and how each parameter (a, b, h, k) affects the graph. <strong>Test yourself by sketching from memory</strong> — this comes up on Paper 1 where there's no calculator.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit 2 -->
+    <div class="unit visible" id="u2">
+      <div class="unit-head" onclick="toggleUnit('u2')">
+        <div class="unit-num">2</div>
+        <div class="unit-info">
+          <div class="unit-name">Quadratic Functions</div>
+          <div class="unit-desc">Zeros, vertex, factoring, polynomial expressions</div>
+        </div>
+        <span class="unit-badge badge-ok">on track</span>
+        <button class="unit-toggle" id="u2-btn">+</button>
+      </div>
+      <div class="unit-body" id="u2-body">
+        <div class="body-section">
+          <div class="body-label">Core goals</div>
+          <ul class="goal-list">
+            <li>Find zeros using factoring, completing the square, and the quadratic formula</li>
+            <li>Determine the optimal point (vertex) using multiple methods</li>
+            <li>Solve real-world problems involving quadratic relationships</li>
+            <li>Solve intersection problems — linear and quadratic function pairs</li>
+            <li>Factor polynomial expressions using a variety of strategies</li>
+            <li>Simplify polynomial and radical expressions</li>
+          </ul>
+        </div>
+        <div class="tip">
+          <div class="tip-label">Study tip</div>
+          <p>Practise converting between <strong>standard, factored, and vertex form</strong> fluently — IB questions often start in one form and expect work in another. Being comfortable in all three is a big time saver on Paper 2.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit 3 -->
+    <div class="unit visible" id="u3">
+      <div class="unit-head" onclick="toggleUnit('u3')">
+        <div class="unit-num">3</div>
+        <div class="unit-info">
+          <div class="unit-name">Exponential Functions</div>
+          <div class="unit-desc">Exponents, finance applications, growth & decay</div>
+        </div>
+        <span class="unit-badge badge-ok">on track</span>
+        <button class="unit-toggle" id="u3-btn">+</button>
+      </div>
+      <div class="unit-body" id="u3-body">
+        <div class="body-section">
+          <div class="body-label">Core goals</div>
+          <ul class="goal-list">
+            <li>Simplify and evaluate expressions with integer and rational exponents</li>
+            <li>Solve exponential equations using different strategies</li>
+            <li>Identify exponential functions by finite differences or ratios in tables of values</li>
+            <li>Understand simple vs compound interest; use formulas for future/present value</li>
+            <li>Solve problems involving loans, annuities, and investments</li>
+            <li>Graph transformations of exponential functions and identify asymptotes</li>
+            <li>Write equations for growth and decay; connect numeric, graphical, algebraic representations</li>
+          </ul>
+        </div>
+        <div class="tip">
+          <div class="tip-label">Study tip</div>
+          <p>Finance questions (loans, annuities, interest) are heavily tested with IB command terms like <strong>"calculate"</strong> and <strong>"justify."</strong> Practise setting up the correct formula and showing full working before solving — partial marks matter.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit 4a -->
+    <div class="unit priority visible" id="u4a">
+      <div class="unit-head" onclick="toggleUnit('u4a')">
+        <div class="unit-num">4a</div>
+        <div class="unit-info">
+          <div class="unit-name">Trigonometry</div>
+          <div class="unit-desc">Ratios, Sine & Cosine Law, CAST rule, identities</div>
+        </div>
+        <span class="unit-badge badge-focus">⚡ priority focus</span>
+        <button class="unit-toggle" id="u4a-btn">+</button>
+      </div>
+      <div class="unit-body" id="u4a-body">
+        <div class="body-section">
+          <div class="body-label">Core goals</div>
+          <ul class="goal-list">
+            <li class="star">Primary and reciprocal trig ratios — sin, cos, tan, csc, sec, cot</li>
+            <li class="star">Sine Law and Cosine Law for both acute and oblique triangles</li>
+            <li class="star">Ambiguous case of the Sine Law — when to expect 0, 1, or 2 triangles</li>
+            <li class="star">Special triangles (30-60-90 and 45-45-90) and CAST rule in radians and degrees</li>
+            <li class="star">Two principal angles from one trig ratio using special triangles + CAST</li>
+            <li>Arc length and area of a sector</li>
+            <li>Prove simple trig identities using Pythagorean, quotient, reciprocal — factoring and common denominators</li>
+          </ul>
+        </div>
+        <div class="tip">
+          <div class="tip-label">Study tip</div>
+          <p>The <strong>ambiguous case</strong> is a classic IB trap — draw the triangle before solving and check whether the side opposite the given angle is shorter than the other known side. Write the <strong>CAST diagram</strong> as your very first step on every trig test question.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit 4b -->
+    <div class="unit priority visible" id="u4b">
+      <div class="unit-head" onclick="toggleUnit('u4b')">
+        <div class="unit-num">4b</div>
+        <div class="unit-info">
+          <div class="unit-name">Trigonometric Functions</div>
+          <div class="unit-desc">Sinusoidal graphs, transformations, equations</div>
+        </div>
+        <span class="unit-badge badge-focus">⚡ priority focus</span>
+        <button class="unit-toggle" id="u4b-btn">+</button>
+      </div>
+      <div class="unit-body" id="u4b-body">
+        <div class="body-section">
+          <div class="body-label">Core goals</div>
+          <ul class="goal-list">
+            <li class="star">Identify period, amplitude, phase shift, and midline axis from a graph or equation</li>
+            <li class="star">Graph sin, cos, and tan with transformations in radians and degrees</li>
+            <li class="star">Write the equation of a sinusoidal function from a graph using key info (max, min, period)</li>
+            <li class="star">Solve linear and quadratic trig equations</li>
+            <li>Identify and represent sinusoidal functions in real-world applications</li>
+          </ul>
+        </div>
+        <div class="tip">
+          <div class="tip-label">Study tip</div>
+          <p>This unit is the same a, b, h, k transformation framework as Unit 1 — just applied to y = a·sin(b(x−h)) + k. <strong>If transformations feel shaky, revisit Unit 1 here.</strong> Writing the equation from a graph appears on almost every Paper 1 and Paper 2.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit 5 -->
+    <div class="unit visible" id="u5">
+      <div class="unit-head" onclick="toggleUnit('u5')">
+        <div class="unit-num">5</div>
+        <div class="unit-info">
+          <div class="unit-name">Discrete Functions</div>
+          <div class="unit-desc">Sequences, series, Pascal's Triangle, Binomial Theorem</div>
+        </div>
+        <span class="unit-badge badge-ok">on track</span>
+        <button class="unit-toggle" id="u5-btn">+</button>
+      </div>
+      <div class="unit-body" id="u5-body">
+        <div class="body-section">
+          <div class="body-label">Core goals</div>
+          <ul class="goal-list">
+            <li>Arithmetic and geometric sequences and series — relationships and formulas</li>
+            <li>Understand recursive sequences and apply them to problems</li>
+            <li>Use formulas to find specific terms, totals, differences, and common ratios</li>
+            <li>Expand binomials using Pascal's Triangle and the Binomial Theorem</li>
+            <li>Evaluate binomial coefficients using factorials</li>
+            <li>Understand infinite series and conditions for convergence</li>
+            <li>Finance connections — future/present value of annuities, loan problems</li>
+          </ul>
+        </div>
+        <div class="tip">
+          <div class="tip-label">Study tip</div>
+          <p>Know when to use the <strong>sequence formula vs the series formula</strong> — they're easy to mix up under pressure. Write both at the top of the page as a reference before starting any discrete functions question.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /units -->
+
+  <!-- IB SECTION -->
+  <div class="ib-section">
+    <h2>IB Exam Strategy</h2>
+    <p class="ib-sub">How to approach tests and the final exam in this course</p>
+    <div class="ib-grid">
+      <div class="ib-card">
+        <div class="ic-label">Paper format</div>
+        <p>Paper 1 (no calculator) and Paper 2 (TI-Nspire). Finals are written in full IB exam format. Each unit has its own Paper 1 and Paper 2 test.</p>
+      </div>
+      <div class="ib-card">
+        <div class="ic-label">Command terms</div>
+        <p>Master: <em>calculate, show that, hence, justify, verify, sketch, determine.</em> Each signals a specific style of response — especially "hence" (must use previous result).</p>
+      </div>
+      <div class="ib-card">
+        <div class="ic-label">TI-Nspire</div>
+        <p>Practice graphing, finding intersections, regression, and solving equations on the Nspire. Speed on the calculator saves time for showing working.</p>
+      </div>
+      <div class="ib-card">
+        <div class="ic-label">Past paper practice</div>
+        <p>Old IB exam questions are provided for every unit. Focus on writing full, acceptable solutions — partial marks are awarded for correct working even if the final answer is wrong.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    Made for <span>Swara</span> · Grade 11 IB Math · Good luck ✦
+  </footer>
+
+</div>
+
+<script>
+  function toggleUnit(id) {
+    const body = document.getElementById(id + '-body');
+    const btn  = document.getElementById(id + '-btn');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    btn.classList.toggle('open', !isOpen);
+  }
+
+  // Intersection observer for entrance animations
+  const units = document.querySelectorAll('.unit');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp 0.5s ease forwards';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  units.forEach(u => obs.observe(u));
+</script>
+</body>
+</html>
