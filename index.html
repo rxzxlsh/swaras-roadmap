@@ -338,6 +338,143 @@
   }
   .tip strong { font-weight: 500; color: var(--amber); }
 
+  /* ── SCHEDULE ── */
+  .schedule-section { margin-bottom: 52px; }
+  .phase { margin-bottom: 36px; }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .phase-pill {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .phase-pill.done { background: #E8EFF8; color: #3A5A8A; border: 1px solid rgba(58,90,138,0.25); }
+  .phase-pill.current { background: var(--teal-pale); color: var(--teal); border: 1px solid rgba(42,122,106,0.3); }
+  .phase-pill.upcoming { background: var(--amber-pale); color: var(--amber); border: 1px solid rgba(200,137,26,0.3); }
+  .phase-pill.exam { background: #F0EBF8; color: #6A3A9A; border: 1px solid rgba(106,58,154,0.25); }
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .phase-line { flex: 1; height: 1px; background: var(--border); }
+  .sessions { display: flex; flex-direction: column; gap: 10px; }
+  .session {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .session:hover { box-shadow: 0 3px 16px rgba(26,21,16,0.06); }
+  .session.is-done { opacity: 0.75; }
+  .session.is-current { border-color: rgba(42,122,106,0.4); }
+  .session.is-exam-prep { border-color: rgba(106,58,154,0.2); }
+  .session-date {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-right: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .session.is-done .session-date { background: #F0F4FA; }
+  .session.is-current .session-date { background: var(--teal-pale); }
+  .session.is-exam-prep .session-date { background: #F5F0FB; }
+  .session-day {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .session.is-done .session-day { color: #3A5A8A; }
+  .session.is-current .session-day { color: var(--teal); }
+  .session.is-exam-prep .session-day { color: #6A3A9A; }
+  .session-month {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-top: 3px;
+  }
+  .session-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    margin-top: 8px;
+    background: var(--ink-faint);
+  }
+  .session.is-done .session-dot { background: #3A5A8A; }
+  .session.is-current .session-dot { background: var(--teal); }
+  .session.is-exam-prep .session-dot { background: #6A3A9A; }
+  .session-content { padding: 16px 20px; }
+  .session-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .session-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.05em;
+  }
+  .sb-done { background: #E8EFF8; color: #3A5A8A; }
+  .sb-today { background: var(--teal-pale); color: var(--teal); }
+  .sb-ahead { background: var(--amber-pale); color: var(--amber); }
+  .sb-exam { background: #F0EBF8; color: #6A3A9A; }
+  .session-topics {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .session-topics li {
+    font-size: 13px;
+    color: var(--ink-faint);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .session-topics li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: var(--ink-faint);
+    font-size: 16px;
+    line-height: 1.1;
+  }
+  .session-debrief {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-style: italic;
+    padding-left: 14px;
+    border-left: 2px solid var(--border);
+    line-height: 1.5;
+  }
+
   /* ── IB SECTION ── */
   .ib-section {
     background: var(--ink);
@@ -675,6 +812,227 @@
       </div>
     </div>
   </div>
+
+  <!-- SCHEDULE -->
+  <div class="schedule-section">
+    <h2 class="section-header">Session Schedule</h2>
+
+    <!-- Phase 1: Done -->
+    <div class="phase">
+      <div class="phase-header">
+        <span class="phase-pill done">✓ Completed</span>
+        <span class="phase-title">Phase 1 — Functions Foundation</span>
+        <div class="phase-line"></div>
+      </div>
+      <div class="sessions">
+        <div class="session is-done">
+          <div class="session-date">
+            <div class="session-day">16</div>
+            <div class="session-month">Apr</div>
+            <div class="session-dot"></div>
+          </div>
+          <div class="session-content">
+            <div class="session-title">Inverse &amp; Composite Functions <span class="session-badge sb-done">Done</span></div>
+            <ul class="session-topics">
+              <li>Composite functions — f(g(x)), evaluating and simplifying</li>
+              <li>Finding inverses of linear, radical, and quadratic functions</li>
+              <li>Graphical relationship between a function and its inverse (reflection over y = x)</li>
+              <li>Restricting domain so inverse is also a function</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2: Current -->
+    <div class="phase">
+      <div class="phase-header">
+        <span class="phase-pill current">● Now</span>
+        <span class="phase-title">Phase 2 — Exponentials + Class Catch-up</span>
+        <div class="phase-line"></div>
+      </div>
+      <div class="sessions">
+
+        <div class="session is-current">
+          <div class="session-date">
+            <div class="session-day">25</div>
+            <div class="session-month">Apr</div>
+            <div class="session-dot"></div>
+          </div>
+          <div class="session-content">
+            <div class="session-title">Test Prep + Exponentials Intro <span class="session-badge sb-today">Today</span></div>
+            <ul class="session-topics">
+              <li>Functions unit test review — transformations, inverses, domain &amp; range</li>
+              <li>Integer and rational exponent laws — simplifying and evaluating</li>
+              <li>Intro to exponential functions — identifying by ratios in tables</li>
+              <li>Sketching basic exponential graphs and identifying asymptotes</li>
+            </ul>
+            <div class="session-debrief">30 min: class debrief &amp; any questions from school content this week</div>
+          </div>
+        </div>
+
+        <div class="session">
+          <div class="session-date">
+            <div class="session-day">2</div>
+            <div class="session-month">May</div>
+            <div class="session-dot"></div>
+          </div>
+          <div class="session-content">
+            <div class="session-title">Exponential Functions Deep Dive <span class="session-badge sb-ahead">Getting Ahead</span></div>
+            <ul class="session-topics">
+              <li>Solving exponential equations — same base, guess-and-check, graphical</li>
+              <li>Transformations of exponential functions — a·bˣ + k, sketching and identifying</li>
+              <li>Simple vs compound interest — understanding the difference</li>
+              <li>Future value and present value formulas — setting up and solving</li>
+            </ul>
+            <div class="session-debrief">30 min: class debrief &amp; review of any school test material</div>
+          </div>
+        </div>
+
+        <div class="session">
+          <div class="session-date">
+            <div class="session-day">9</div>
+            <div class="session-month">May</div>
+            <div class="session-dot"></div>
+          </div>
+          <div class="session-content">
+            <div class="session-title">Exponentials — Finance Applications <span class="session-badge sb-ahead">Getting Ahead</span></div>
+            <ul class="session-topics">
+              <li>Annuities — future and present value, understanding payment structures</li>
+              <li>Loans — setting up and solving with formulas and Nspire</li>
+              <li>Investigating effects of changing payment frequency and interest rate</li>
+              <li>Growth and decay equations — writing from context, identifying rate</li>
+              <li>IB-style practice questions on exponentials (command terms: calculate, justify)</li>
+            </ul>
+            <div class="session-debrief">30 min: class debrief &amp; school content check-in</div>
+          </div>
+        </div>
+
+        <div class="session">
+          <div class="session-date">
+            <div class="session-day">16</div>
+            <div class="session-month">May</div>
+            <div class="session-dot"></div>
+          </div>
+          <div class="session-content">
+            <div class="session-title">Discrete Functions — Sequences <span class="session-badge sb-ahead">Getting Ahead</span></div>
+            <ul class="session-topics">
+              <li>Arithmetic sequences — common difference, general term formula</li>
+              <li>Geometric sequences — common ratio, general term formula</li>
+              <li>Recursive sequences — understanding notation, generating terms</li>
+              <li>Using formulas to find a specific term or term number</li>
+              <li>Connecting sequences to exponential and linear functions</li>
+            </ul>
+            <div class="session-debrief">30 min: class debrief &amp; school content check-in</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Phase 3: Exam Prep -->
+    <div class="phase">
+      <div class="phase-header">
+        <span class="phase-pill exam">✦ Exam Prep</span>
+        <span class="phase-title">Phase 3 — Final Exam Prep (Mid-May → End of June)</span>
+        <div class="phase-line"></div>
+      </div>
+      <div class="sessions">
+
+        <div class="session is-exam-prep">
+          <div class="session-date">
+            <div class="session-day">23</div>
+            <div class="session-month">May</div>
+            <div class="session-dot"></div>
+          </div>
+          <div class="session-content">
+            <div class="session-title">Discrete Functions — Series &amp; Binomial <span class="session-badge sb-exam">Exam Prep</span></div>
+            <ul class="session-topics">
+              <li>Arithmetic and geometric series — sum formulas</li>
+              <li>Infinite geometric series — convergence condition, sum to infinity</li>
+              <li>Pascal's Triangle — patterns and expanding binomials</li>
+              <li>Binomial Theorem — binomial coefficients using factorials (nCr)</li>
+              <li>IB past paper questions on discrete functions</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="session is-exam-prep">
+          <div class="session-date">
+            <div class="session-day">30</div>
+            <div class="session-month">May</div>
+            <div class="session-dot"></div>
+          </div>
+          <div class="session-content">
+            <div class="session-title">Trigonometry — Ratios, Laws &amp; CAST <span class="session-badge sb-exam">Exam Prep</span></div>
+            <ul class="session-topics">
+              <li>Primary and reciprocal trig ratios review</li>
+              <li>Sine Law and Cosine Law — acute and oblique triangles</li>
+              <li>Ambiguous case — identifying 0, 1, or 2 triangle solutions</li>
+              <li>Special triangles (30-60-90, 45-45-90) and CAST rule in degrees and radians</li>
+              <li>Arc length and area of a sector</li>
+              <li>Timed IB questions — mix of Paper 1 and Paper 2 style</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="session is-exam-prep">
+          <div class="session-date">
+            <div class="session-day">6</div>
+            <div class="session-month">Jun</div>
+            <div class="session-dot"></div>
+          </div>
+          <div class="session-content">
+            <div class="session-title">Trig Identities + Trig Functions <span class="session-badge sb-exam">Exam Prep</span></div>
+            <ul class="session-topics">
+              <li>Proving simple trig identities — Pythagorean, quotient, reciprocal</li>
+              <li>Techniques: factoring, common denominators, distributive property</li>
+              <li>Sinusoidal functions — amplitude, period, phase shift, midline axis</li>
+              <li>Graphing sin, cos, tan with transformations in radians and degrees</li>
+              <li>Writing equation from graph given key info (max, min, period)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="session is-exam-prep">
+          <div class="session-date">
+            <div class="session-day">13</div>
+            <div class="session-month">Jun</div>
+            <div class="session-dot"></div>
+          </div>
+          <div class="session-content">
+            <div class="session-title">Quadratics + Functions Review <span class="session-badge sb-exam">Exam Prep</span></div>
+            <ul class="session-topics">
+              <li>Quadratic functions — zeros, vertex, factoring strategies, radical simplification</li>
+              <li>Intersection of linear and quadratic functions</li>
+              <li>Functions — transformations, inverses, domain &amp; range, rational expressions</li>
+              <li>Targeted weak-spot practice based on what Swara needs most</li>
+              <li>Timed mixed IB questions — Paper 1 style (no calculator)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="session is-exam-prep">
+          <div class="session-date">
+            <div class="session-day">20</div>
+            <div class="session-month">Jun</div>
+            <div class="session-dot"></div>
+          </div>
+          <div class="session-content">
+            <div class="session-title">Full Mock Exam + Final Weak Spots <span class="session-badge sb-exam">Exam Prep</span></div>
+            <ul class="session-topics">
+              <li>Full mock Paper 1 (no calculator) — timed, IB format</li>
+              <li>Review mock answers — mark scheme approach, IB command terms</li>
+              <li>Targeted drill on any remaining gaps across all units</li>
+              <li>Strategy session — time management, how to approach "show that" and "hence" questions</li>
+              <li>Confidence check across all 4 content areas</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /schedule -->
 
   <!-- FOOTER -->
   <footer class="footer">
